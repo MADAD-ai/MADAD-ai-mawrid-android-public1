@@ -222,6 +222,18 @@
   window.MawridPush = { enable: enable, disable: disable, loadPrefs: loadPrefs, savePrefs: savePrefs, sync: sync, publicKey: VAPID_PUBLIC_KEY, supported: pushSupported, state: state, requestPermission: requestPermission, subscribe: subscribe, unsubscribe: unsubscribe, setPrefs: setPrefs, getPrefs: getPrefs, test: test };
 
   /* ---------- Floating install popup ---------- */
+  /* Native Android/iOS builds are already installed as apps. Never show the browser PWA install banner inside Capacitor. */
+  function isCapacitorNativeApp() {
+    try {
+      return !!(window.Capacitor &&
+        typeof window.Capacitor.isNativePlatform === "function" &&
+        window.Capacitor.isNativePlatform());
+    } catch (e) {
+      return false;
+    }
+  }
+  if (isCapacitorNativeApp()) return;
+
   var DIS_KEY = "mawrid-pwa-popup-dismissed", COOLDOWN = 7 * 864e5, DELAY = 2000, TRIES_MAX = 12;
   var pop = null, tries = 0, timerDone = false, goneForPage = false;
 
