@@ -73,6 +73,7 @@
   function ready() { return navigator.serviceWorker.ready; }
   function emit() { try { window.dispatchEvent(new CustomEvent("mawrid:push-state", { detail: perm() })); } catch (e) {} }
   function state() {
+    if (isCapacitorNativeApp()) return nativeState();
     var sup = pushSupported(), ios = isIOS(), sa = isStandalone();
     var base = { supported: sup, permission: perm(), standalone: sa, ios: ios, needsInstall: ios && !sa, secure: location.protocol === "https:" || location.hostname === "localhost", subscribed: false };
     if (!sup || !base.secure) return Promise.resolve(base);
@@ -160,7 +161,89 @@
       var d = r.data || {}; setPrefs(d.prefs || {}); return { ok: true, prefs: d.prefs || {} };
     }, function (e) { return { ok: false, reason: "save-failed", error: String(e && e.message || e) }; });
   }
+  /* ---------- Native Android FCM bridge (Capacitor 6) ---------- */
+  var nativeFcmToken = null, nativeListenersReady = false;
+  function nativePlugin() {
+    try { return isCapacitorNativeApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.PushNotifications || null; }
+    catch (e) { return null; }
+  }
+  function nativeSaveToken(token) {
+    if (!token || typeof token !== "string") return Promise.resolve({ ok: false, reason: "missing-token" });
+    nativeFcmToken = token;
+    try { localStorage.setItem("mawrid-fcm-token", token); } catch (e) {}
+    var c = sb(), u = cu();
+    if (!c || !u) return Promise.resolve({ ok: false, reason: "signed-out" });
+    return c.from("fcm_devices").upsert({
+      user_id: u.id, fcm_token: token, platform: "android",
+      app_version: "1.0", last_seen_at: new Date().toISOString(), updated_at: new Date().toISOString()
+    }, { onConflict: "user_id,fcm_token" }).then(function (r) {
+      return r.error ? { ok: false, reason: "save-failed", error: r.error.message } : { ok: true };
+    }).catch(function (e) { return { ok: false, reason: "save-failed", error: String(e && e.message || e) }; });
+  }
+  function nativeListen(p) {
+    if (nativeListenersReady) return Promise.resolve();
+    nativeListenersReady = true;
+    var setup = [];
+    if (typeof p.createChannel === "function") {
+      setup.push(p.createChannel({ id: "mawrid_notifications", name: "إشعارات مَوْرِد", description: "تحديثات الطلبات والرسائل", importance: 5, sound: "default" }).catch(function () {}));
+    }
+    return Promise.all(setup.concat([
+      p.addListener("registration", function (t) { nativeSaveToken(t && t.value); }),
+      p.addListener("registrationError", function () { nativeListenersReady = false; }),
+      p.addListener("pushNotificationReceived", function () { refreshCenter(); }),
+      p.addListener("pushNotificationActionPerformed", function (a) {
+        refreshCenter();
+        var d = a && a.notification && a.notification.data || {};
+        openRoute(d.route || "", d.category || "system");
+      })
+    ])).then(function () {});
+  }
+  function nativeState() {
+    var p = nativePlugin();
+    if (!p) return Promise.resolve({ supported: false, permission: "unsupported", standalone: true, ios: false, needsInstall: false, secure: true, subscribed: false, native: true });
+    return p.checkPermissions().then(function (r) {
+      return { supported: true, permission: r.receive || "prompt", standalone: true, ios: false, needsInstall: false, secure: true, subscribed: (r.receive === "granted"), native: true };
+    }).catch(function () {
+      return { supported: true, permission: "unknown", standalone: true, ios: false, needsInstall: false, secure: true, subscribed: false, native: true };
+    });
+  }
+  function nativeEnable() {
+    var p = nativePlugin(), u = cu();
+    if (!p) return Promise.resolve({ ok: false, reason: "plugin-unavailable" });
+    if (!u) return Promise.resolve({ ok: false, reason: "signed-out" });
+    return p.checkPermissions().then(function (r) {
+      return r.receive === "granted" ? r : p.requestPermissions();
+    }).then(function (r) {
+      if (r.receive !== "granted") return { ok: false, reason: r.receive || "permission-denied" };
+      return nativeListen(p).then(function () { return p.register(); }).then(function () {
+        return { ok: true, permission: "granted", native: true };
+      });
+    }).catch(function (e) { return { ok: false, reason: "registration-failed", error: String(e && e.message || e) }; });
+  }
+  function nativeDisable() {
+    var p = nativePlugin(), c = sb(), u = cu(), token = nativeFcmToken;
+    try { token = token || localStorage.getItem("mawrid-fcm-token"); } catch (e) {}
+    if (!u || !c) return Promise.resolve({ ok: false, reason: "signed-out" });
+    var del = c.from("fcm_devices").delete().eq("user_id", u.id);
+    if (token) del = del.eq("fcm_token", token);
+    return del.then(function (r) {
+      if (r.error) return { ok: false, reason: "delete-failed" };
+      try { localStorage.removeItem("mawrid-fcm-token"); } catch (e) {}
+      nativeFcmToken = null;
+      return p && p.unregister ? p.unregister().then(function () { return { ok: true }; }) : { ok: true };
+    }).catch(function () { return { ok: false, reason: "failed" }; });
+  }
+  function nativeSync() {
+    var p = nativePlugin(), u = cu();
+    if (!p || !u) return Promise.resolve({ ok: false, reason: "skipped" });
+    return p.checkPermissions().then(function (r) {
+      if (r.receive !== "granted") return { ok: false, reason: "permission-not-granted" };
+      return nativeListen(p).then(function () { return p.register(); }).then(function () { return { ok: true }; });
+    }).catch(function () { return { ok: false, reason: "failed" }; });
+  }
+
   function enable() { /* call from a user tap */
+    if (isCapacitorNativeApp()) return nativeEnable();
     var u = cu(); if (!u) return Promise.resolve({ ok: false, reason: "signed-out" });
     return requestPermission().then(function (p) {
       if (p !== "granted") return { ok: false, reason: p === "needs-install" ? "needs-install" : p };
@@ -178,6 +261,7 @@
     }).catch(function (e) { return { ok: false, reason: "failed", error: String(e && e.message || e) }; });
   }
   function disable() {
+    if (isCapacitorNativeApp()) return nativeDisable();
     var u = cu(), c = sb();
     return curSub().then(function (sub) {
       var ep = sub && sub.endpoint, p = c && ep ? c.from("push_subscriptions").delete().eq("endpoint", ep) : Promise.resolve({});
@@ -210,6 +294,7 @@
   /* Refresh keys/last_seen when the user already opted in on this device; never auto-enables push for a user who did not opt in. */
   var syncedFor = null;
   function sync(force) {
+    if (isCapacitorNativeApp()) return nativeSync();
     var u = cu(); if (!u || !pushSupported() || perm() !== "granted" || !optGet(u)) return Promise.resolve({ ok: false, reason: "skipped" });
     if (!force && syncedFor === u.id) return Promise.resolve({ ok: true, reason: "fresh" });
     return curSub().then(function (sub) {

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "34152713661",
+    "project_id": "mawrid-7582f",
+    "storage_bucket": "mawrid-7582f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:34152713661:android:a8d177ffc84163beda16d4",
+        "android_client_info": {
+          "package_name": "com.mawrid.trade"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDnUtQ4Psu8JWwRz3sqkEFDISe25jYoKM8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
