@@ -196,7 +196,10 @@
         var d = a && a.notification && a.notification.data || {};
         openRoute(d.route || "", d.category || "system");
       })
-    ])).then(function () {});
+    ])).then(function () {}).catch(function (e) {
+      nativeListenersReady = false;
+      throw e;
+    });
   }
   function nativeState() {
     var p = nativePlugin();
@@ -211,14 +214,36 @@
     var p = nativePlugin(), u = cu();
     if (!p) return Promise.resolve({ ok: false, reason: "plugin-unavailable" });
     if (!u) return Promise.resolve({ ok: false, reason: "signed-out" });
-    return p.checkPermissions().then(function (r) {
+    var task = p.checkPermissions().then(function (r) {
       return r.receive === "granted" ? r : p.requestPermissions();
     }).then(function (r) {
       if (r.receive !== "granted") return { ok: false, reason: r.receive || "permission-denied" };
       return nativeListen(p).then(function () { return p.register(); }).then(function () {
         return { ok: true, permission: "granted", native: true };
       });
-    }).catch(function (e) { return { ok: false, reason: "registration-failed", error: String(e && e.message || e) }; });
+    }).catch(function (e) {
+      return { ok: false, reason: "registration-failed", error: String(e && e.message || e) };
+    });
+    /* Never leave the settings button disabled if the native permission/FCM bridge stops responding. */
+    return new Promise(function (resolve) {
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        resolve({ ok: false, reason: "registration-timeout" });
+      }, 30000);
+      task.then(function (result) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(result);
+      }, function (e) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve({ ok: false, reason: "registration-failed", error: String(e && e.message || e) });
+      });
+    });
   }
   function nativeDisable() {
     var p = nativePlugin(), c = sb(), u = cu(), token = nativeFcmToken;
