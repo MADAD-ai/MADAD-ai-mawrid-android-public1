@@ -335,9 +335,15 @@
   /* Native Android/iOS builds are already installed as apps. Never show the browser PWA install banner inside Capacitor. */
   function isCapacitorNativeApp() {
     try {
-      return !!(window.Capacitor &&
-        typeof window.Capacitor.isNativePlatform === "function" &&
-        window.Capacitor.isNativePlatform());
+      var cap = window.Capacitor;
+      if (!cap) return false;
+      if (typeof cap.isNativePlatform === "function" && cap.isNativePlatform()) return true;
+      /* Capacitor 6 WebViews may expose getPlatform before isNativePlatform is available. */
+      if (typeof cap.getPlatform === "function") {
+        var platform = String(cap.getPlatform()).toLowerCase();
+        return platform === "android" || platform === "ios";
+      }
+      return false;
     } catch (e) {
       return false;
     }
