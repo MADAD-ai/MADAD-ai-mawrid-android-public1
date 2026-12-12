@@ -1,0 +1,17 @@
+/* MAWRID — wallet card at the top of «حسابي» sheet. Scoped to .mb-wal */
+.mb-wal{display:flex;flex-direction:column;gap:2px;margin:0 0 14px;padding:16px;border-radius:18px;text-decoration:none;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,#05563D 0%,#087653 62%,#0B8A62 100%);box-shadow:0 8px 20px rgba(5,86,61,.28);-webkit-tap-highlight-color:transparent;transition:transform .15s ease,box-shadow .15s ease}
+.mb-wal::before{content:"";position:absolute;inset-inline-start:-40px;top:-50px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.mb-wal::after{content:"";position:absolute;inset-inline-end:-30px;bottom:-60px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none}
+.mb-wal:active{transform:scale(.985)}
+.mb-wal:focus-visible{outline:3px solid #A6E4CB;outline-offset:2px}
+.mb-wal-top{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.mb-wal-ic{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex:none}
+.mb-wal-ic svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mb-wal-t{flex:1;font-size:16px;font-weight:700;line-height:1.3;display:flex;flex-direction:column}
+.mb-wal-t small{font-size:11.5px;font-weight:400;opacity:.82}
+.mb-wal .mb-ar{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;opacity:.85;flex:none}
+.mb-wal-bl{margin-top:14px;font-size:12px;opacity:.85;position:relative;z-index:1}
+.mb-wal-bv{font-size:26px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.mb-wal-bv bdi{unicode-bidi:isolate}
+.mb-wal-bv small{font-size:13px;font-weight:500;margin-inline-start:6px;opacity:.9}
+html[data-theme=dark] .mb-wal{background:linear-gradient(135deg,#0B6B4B 0%,#05563D 70%);box-shadow:0 8px 20px rgba(0,0,0,.4);border:1px solid rgba(166,228,203,.18)}
