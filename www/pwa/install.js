@@ -70,7 +70,7 @@
   function isIOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
   function perm() { try { return "Notification" in window ? Notification.permission : "unsupported"; } catch (e) { return "unsupported"; } }
   function b64u(k) { var p = "=".repeat((4 - (k.length % 4)) % 4), b = atob((k + p).replace(/-/g, "+").replace(/_/g, "/")), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
-  function ready() { return navigator.serviceWorker.ready; }
+  function ready() { if (isCapacitorNativeApp()) return Promise.reject(new Error("native-no-sw")); /* no service worker in the native app: fail fast instead of waiting forever */ return navigator.serviceWorker.ready; }
   function emit() { try { window.dispatchEvent(new CustomEvent("mawrid:push-state", { detail: perm() })); } catch (e) {} }
   function state() {
     if (isCapacitorNativeApp()) return nativeState();
@@ -219,6 +219,7 @@
     }).then(function (r) {
       if (r.receive !== "granted") return { ok: false, reason: r.receive || "permission-denied" };
       return nativeListen(p).then(function () { return p.register(); }).then(function () {
+        emit();
         return { ok: true, permission: "granted", native: true };
       });
     }).catch(function (e) {
