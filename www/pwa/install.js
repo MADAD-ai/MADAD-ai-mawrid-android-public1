@@ -267,6 +267,27 @@
     }).catch(function () { return { ok: false, reason: "failed" }; });
   }
 
+  /* Ask for Android's native notification permission on the first app launch.
+     No custom screen; never re-prompt after denial. Keep the existing settings toggle and FCM flow intact. */
+  function nativeFirstLaunchPermission() {
+    if (!isCapacitorNativeApp()) return;
+    var p = nativePlugin();
+    if (!p) return;
+    p.checkPermissions().then(function (r) {
+      /* Already granted: the existing nativeSync flow handles FCM registration after app startup. */
+      if (r.receive === "granted") return;
+      if (r.receive !== "prompt") return;
+      return p.requestPermissions().then(function (permission) {
+        if (permission && permission.receive === "granted") {
+          return nativeListen(p).then(function () { return p.register(); });
+        }
+      });
+    }).catch(function () { /* Permission failure must never block app startup. */ });
+  }
+  if (isCapacitorNativeApp()) {
+    window.addEventListener("load", nativeFirstLaunchPermission, { once: true });
+  }
+
   function enable() { /* call from a user tap */
     if (isCapacitorNativeApp()) return nativeEnable();
     var u = cu(); if (!u) return Promise.resolve({ ok: false, reason: "signed-out" });
