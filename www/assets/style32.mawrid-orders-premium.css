@@ -1,0 +1,164 @@
+/* MAWRID — "طلباتي" premium redesign (buyer + supplier). VISUAL ONLY.
+   Scope: the orders views only. Every rule starts with #dc and targets classes that are
+   rendered exclusively by the orders screens (.sox-bar, .sox-chip, .sox-alert, .sox-desc,
+   .sox-list and the cards inside it) plus the two page headings #bx-top (buyer) / #sox-top (supplier).
+   Buyer list container = #bx-p, supplier list container = #sox-p.
+   Uses only existing design tokens (--g, --ink, --mut, --line, --w, --cc, --cb ...) so dark mode follows. */
+
+/* ---------- Page heading ---------- */
+#dc #bx-top,#dc #sox-top{display:block;margin:2px 0 14px;font-size:22px;font-weight:700;line-height:1.35;letter-spacing:0;color:var(--ink)}
+#dc #bx-top::after,#dc #sox-top::after{content:"";display:block;width:28px;height:3px;margin-top:8px;border-radius:3px;background:var(--g)}
+
+/* ---------- Action alert strip ---------- */
+#dc .sox-alert{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:14px;font-size:13.5px;line-height:1.6;color:var(--ink);background:color-mix(in srgb,var(--warn) 9%,var(--w));border:1px solid color-mix(in srgb,var(--warn) 28%,var(--line))}
+#dc .sox-alert::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 4px color-mix(in srgb,var(--warn) 18%,transparent)}
+#dc .sox-alert b{font-size:15px;font-weight:700;color:var(--warn)}
+#dc .sox-alert.ok{color:var(--mut);background:color-mix(in srgb,var(--g) 6%,var(--w));border-color:color-mix(in srgb,var(--g) 16%,var(--line))}
+#dc .sox-alert.ok::before{background:var(--g);box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 14%,transparent)}
+
+/* ---------- Summary / category chips (shared base) ---------- */
+#dc .sox-bar{gap:10px;margin:0 0 10px}
+#dc .sox-chip{font-family:inherit;border:1px solid var(--line);border-radius:16px;background:var(--w);box-shadow:0 1px 2px rgba(16,24,40,.04);transition:border-color .2s,background-color .2s,box-shadow .2s,transform .15s}
+#dc .sox-chip:hover{background:var(--w);border-color:color-mix(in srgb,var(--cc) 40%,var(--line))}
+#dc .sox-chip:active{transform:scale(.98)}
+#dc .sox-chip.on,#dc .sox-chip.on:hover{background:var(--cb);border-color:var(--cc);box-shadow:0 6px 16px -8px color-mix(in srgb,var(--cc) 55%,transparent)}
+#dc .sox-chip .sox-a{margin-top:2px;padding:1px 8px;border-radius:99px;font-size:10.5px;font-weight:600;color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+
+/* Supplier: KPI tiles */
+#dc .sox-chip[id^="sox-t-"]{min-height:78px;padding:13px 8px 10px;gap:4px;overflow:hidden}
+#dc .sox-chip[id^="sox-t-"]::before{content:"";position:absolute;top:0;inset-inline:16px;height:3px;border-radius:0 0 3px 3px;background:var(--cc);opacity:.3;transition:opacity .2s}
+#dc .sox-chip[id^="sox-t-"].on::before{opacity:1}
+#dc .sox-chip[id^="sox-t-"] .sox-n{font-size:26px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+#dc .sox-chip[id^="sox-t-"] .sox-l{font-size:12px;font-weight:500;color:var(--mut)}
+#dc .sox-chip[id^="sox-t-"].on .sox-l{font-weight:600;color:var(--ink)}
+
+/* Buyer: segmented pills with a count badge */
+#dc .sox-chip[id^="bx-t-"]{flex-direction:row;gap:6px;min-height:48px;padding:8px 10px;border-radius:99px}
+#dc .sox-chip[id^="bx-t-"] .sox-l{order:1;font-size:12px;font-weight:600;line-height:1.3;color:var(--ink)}
+#dc .sox-chip[id^="bx-t-"] .sox-n{order:2;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:99px;font-size:12.5px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--cc);background:var(--cb)}
+#dc .sox-chip[id^="bx-t-"].on .sox-n{color:var(--w);background:var(--cc)}
+#dc .sox-chip[id^="bx-t-"].hot .sox-n{color:var(--w);background:var(--cc)}
+#dc .sox-chip[id^="bx-t-"].hot::after{display:none}
+
+#dc .sox-desc{margin:2px 2px 14px;font-size:12.5px;line-height:1.7;color:var(--mut)}
+
+/* ---------- List + cards ---------- */
+#dc .sox-list{display:grid;gap:14px;padding-bottom:8px}
+#dc .sox-list .panel.so,#dc .sox-list .panel.so-cp{position:relative;margin:0;border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:20px;background:var(--w);overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 24px -14px rgba(16,24,40,.14)}
+#dc .sox-list .panel.so{padding:0!important}
+#dc .sox-list .panel.so.so-needs{border-color:color-mix(in srgb,var(--cc) 45%,var(--line));box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 28px -14px color-mix(in srgb,var(--cc) 40%,transparent)}
+
+/* Supplier cards: colored rail on the inline-start edge */
+#dc #sox-p .panel.so::before,#dc #sox-p .panel.so-cp::before{content:"";position:absolute;inset-block:16px;inset-inline-start:0;width:4px;border-start-end-radius:4px;border-end-end-radius:4px;background:var(--cc,var(--line))}
+/* Buyer cards: colored strip across the top */
+#dc #bx-p .panel.so::before{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:linear-gradient(90deg,var(--cc),color-mix(in srgb,var(--cc) 30%,transparent))}
+
+/* Header */
+#dc .sox-list .so-h{align-items:flex-start;gap:8px 12px;padding:16px 16px 12px;border-bottom:0}
+#dc .sox-list .so-t{gap:3px}
+#dc .sox-list .so-t b{font-size:16px;font-weight:700;color:var(--ink)}
+#dc .sox-list .so-d{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+#dc .sox-list .so-d+.so-d{color:var(--g-d)}
+#dc .sox-list .so-st{gap:6px}
+
+/* Status badges */
+#dc .sox-list .so-p{display:inline-flex;align-items:center;gap:6px;margin:0;padding:4px 11px;border-radius:99px;font-size:11.5px;font-weight:600;line-height:1.4;color:var(--cc,var(--g-d));background:var(--cb,var(--g-l));border:1px solid color-mix(in srgb,var(--cc,var(--g)) 20%,transparent)}
+#dc .sox-list .so-p::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor}
+#dc .sox-list .so-st .pill:not(.so-p){margin:0;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:500;color:var(--mut);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+
+/* Body */
+#dc .sox-list .so-b{gap:12px;padding:2px 16px 16px}
+#dc .sox-list .so-buy{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--g) 5%,var(--w));border:1px solid color-mix(in srgb,var(--g) 10%,var(--line))}
+#dc .sox-list .so-blk:not(.so-buy){padding:0}
+#dc .sox-list .so-buy>b{font-size:15px;font-weight:700;color:var(--ink)}
+#dc .sox-list .so-lb{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:11.5px;font-weight:600;letter-spacing:0;color:var(--mut)}
+#dc .sox-list .so-lb::before{content:"";flex:none;width:14px;height:14px;background:var(--g);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+/* section icons: store (supplier of the order, seen by the buyer), user (buyer, seen by the supplier), package (products) */
+#dc .sox-list .so-blk{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 8l-9-5-9 5v8l9 5 9-5V8z'/%3E%3Cpath d='M3 8l9 5 9-5'/%3E%3Cpath d='M12 13v8'/%3E%3C/svg%3E")}
+#dc #bx-p .so-buy{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l1.5-5h15L21 9'/%3E%3Cpath d='M3 9h18'/%3E%3Cpath d='M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0'/%3E%3Cpath d='M5 12v8h14v-8'/%3E%3C/svg%3E")}
+#dc #sox-p .so-buy{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='5'/%3E%3Cpath d='M20 21a8 8 0 0 0-16 0'/%3E%3C/svg%3E")}
+#dc .sox-list .so-k{font-size:11.5px;color:var(--mut)}
+#dc .sox-list .so-c{font-size:14px;line-height:1.6}
+
+/* Products + quantities */
+#dc .sox-list .so-it{padding:9px 0;border-bottom:1px dashed var(--line)}
+#dc .sox-list .so-it:last-child{border-bottom:0}
+#dc .sox-list .so-in{font-size:14px;font-weight:600;line-height:1.55}
+#dc .sox-list .so-iq{padding:2px 9px;border-radius:8px;font-size:12px;color:var(--mut);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+#dc .sox-list .so-dit{padding:8px 0;border-bottom:1px dashed var(--line)}
+#dc .sox-list .so-dit:last-child{border-bottom:0}
+#dc .sox-list .so-il{font-size:13px;font-variant-numeric:tabular-nums}
+#dc .sox-list .so-nf{margin-top:6px;font-size:12.5px;color:var(--mut)}
+
+/* Totals — buyer: quiet line; supplier: highlighted value tile */
+#dc .sox-list .so-tot{align-items:center;margin-top:6px;padding:11px 0 0;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mut)}
+#dc .sox-list .so-tot b{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--g-d)}
+#dc #sox-p .so-tot{margin-top:10px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--g) 18%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--g) 7%,var(--w))}
+
+/* Next-step box */
+#dc .sox-list .so-nx{gap:6px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ink) 3.5%,var(--w));border:1px solid var(--line)}
+#dc .sox-list .so-needs .so-nx{background:var(--cb);border-color:color-mix(in srgb,var(--cc) 40%,var(--line))}
+#dc .sox-list .so-nt{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--mut)}
+#dc .sox-list .so-nt::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+#dc .sox-list .so-needs .so-nt{color:var(--cc)}
+#dc .sox-list .so-np{font-size:14px;font-weight:600;line-height:1.7;color:var(--ink)}
+#dc .sox-list .so-urg .so-nx{background:color-mix(in srgb,#B54747 7%,var(--w));border-color:#B54747}
+#dc .sox-list .so-urg .so-nt{color:#B54747}
+
+/* Cancellation reason */
+#dc .sox-list .so-why{padding:11px 14px;border-radius:14px;font-size:13px;line-height:1.7;color:var(--cc,#B54747);background:color-mix(in srgb,var(--cc,#B54747) 8%,var(--w));border:1px solid color-mix(in srgb,var(--cc,#B54747) 22%,var(--line))}
+
+/* Buttons inside order cards: same system, colors of danger (.u-dng) untouched */
+#dc .sox-list .so-act{gap:8px}
+#dc .sox-list .btn{font-family:inherit;min-height:44px;margin:0;border-radius:12px;font-size:13.5px;font-weight:600}
+#dc .sox-list .btn:not(.o):not(.u-dng){background:var(--gb,var(--g));border-color:var(--gb,var(--g));box-shadow:0 1px 2px rgba(5,86,61,.25)}
+#dc .sox-list .btn.o:not(.u-dng){background:var(--w);color:var(--g);border:1px solid color-mix(in srgb,var(--g) 32%,var(--line))}
+#dc .sox-list .btn.o:not(.u-dng):hover{background:color-mix(in srgb,var(--g) 6%,var(--w))}
+#dc .sox-list .btn:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+
+/* Collapsible details */
+#dc .sox-list .so-more{border:1px solid var(--line);border-radius:14px;background:transparent;overflow:hidden}
+#dc .sox-list .so-more>summary{min-height:44px;padding:4px 14px;font-size:13px;font-weight:600;color:var(--g-d)}
+#dc .sox-list .so-more>summary::after,#dc .sox-list .so-more[open]>summary::after{content:"";width:8px;height:8px;margin-inline-start:auto;border:solid var(--mut);border-width:0 0 2px 2px;transform:rotate(45deg);transition:transform .2s;font-size:0}
+#dc .sox-list .so-more[open]>summary::after{transform:rotate(-45deg)}
+#dc .sox-list .so-more[open]>summary{border-bottom:1px solid var(--line)}
+#dc .sox-list .so-mb{gap:14px;padding:12px 14px 14px}
+#dc .sox-list .so-h4{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--mut)}
+#dc .sox-list .so-meta{gap:8px;font-size:13.5px;line-height:1.6}
+#dc .sox-list .oc-more{margin-top:6px;border-radius:12px;background:transparent}
+#dc .sox-list .oc-more>summary{min-height:40px;padding:4px 14px;font-size:12.5px;font-weight:600;color:var(--g-d)}
+#dc .sox-list .oc-more>summary::after,#dc .sox-list .oc-more[open]>summary::after{content:"";width:8px;height:8px;margin-inline-start:auto;border:solid var(--mut);border-width:0 0 2px 2px;transform:rotate(45deg);font-size:0}
+#dc .sox-list .oc-more[open]>summary::after{transform:rotate(-45deg)}
+
+/* Supplier: completed / cancelled collapsed cards */
+#dc .sox-list .panel.so-cp>summary{min-height:60px;padding:10px 16px}
+#dc .sox-list .so-cpm>b{font-size:15px;font-weight:700}
+#dc .sox-list .so-cps{font-size:12px;line-height:1.5;white-space:normal}
+#dc .sox-list .so-cpa{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--g-d)}
+#dc .sox-list .so-cp[open]{border-color:color-mix(in srgb,var(--g) 30%,var(--line))}
+#dc .sox-list .so-cpb{gap:12px;padding:12px 16px 16px}
+
+/* Dues / commission summary (supplier) */
+#dc .sox-list .so-fin{padding:12px 14px 6px;border-radius:14px;border:1px solid color-mix(in srgb,var(--g) 18%,var(--line));background:color-mix(in srgb,var(--g) 6%,var(--w))}
+#dc .sox-list .so-fin>.so-k{margin-bottom:4px;font-size:12px;font-weight:700;color:var(--g-d)}
+#dc .sox-list .mf-r{padding:8px 0;font-size:13px;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+#dc .sox-list .mf-i{min-width:32px;min-height:32px}
+#dc .sox-list .mf-net{padding:12px 0 6px;font-size:17px;font-weight:700;color:var(--g-d);font-variant-numeric:tabular-nums}
+
+/* Empty states */
+#dc .sox-list .sox-empty,#dc #bx-top+.panel.empty{padding:32px 20px;border:1px dashed color-mix(in srgb,var(--g) 28%,var(--line));border-radius:20px;background:color-mix(in srgb,var(--g) 4%,var(--w));box-shadow:none;line-height:1.8;color:var(--mut)}
+#dc .sox-list .sox-empty b{font-size:15px;color:var(--ink)}
+
+/* Small phones */
+@media(max-width:359px){
+#dc .sox-chip[id^="sox-t-"] .sox-n{font-size:22px}
+#dc .sox-chip[id^="bx-t-"]{padding:8px 8px;gap:6px}
+#dc .sox-list .so-h{padding:14px 12px 10px}
+#dc .sox-list .so-b{padding:2px 12px 14px}
+#dc .sox-list .panel.so-cp>summary{padding:10px 12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+#dc .sox-chip,#dc .sox-chip::before,#dc .sox-list .so-more>summary::after{transition:none}
+#dc .sox-chip:active{transform:none}
+}
