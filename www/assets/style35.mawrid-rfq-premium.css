@@ -1,0 +1,153 @@
+/* MAWRID — supplier quote-request status cards. Visual only; filtering and counts stay unchanged. */
+#dc .rqt-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  overflow: visible;
+  margin: 14px 0 18px;
+  padding: 2px;
+}
+
+#dc .rqt-tab {
+  display: flex;
+  min-width: 0;
+  min-height: 76px;
+  flex: initial;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--w);
+  color: var(--mut);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, .035);
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .15s ease;
+}
+
+#dc .rqt-tab:hover:not(.on) {
+  border-color: color-mix(in srgb, var(--g) 25%, var(--line));
+  background: color-mix(in srgb, var(--g) 3%, var(--w));
+  color: var(--ink);
+}
+
+#dc .rqt-tab:active {
+  transform: scale(.985);
+}
+
+#dc .rqt-tab.on,
+#dc .rqt-tab.on:hover {
+  border-color: color-mix(in srgb, var(--g) 28%, var(--line));
+  background: color-mix(in srgb, var(--g) 7%, var(--w));
+  color: var(--g-d);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--g) 10%, transparent);
+}
+
+#dc .rqt-tab:focus-visible {
+  outline: 2px solid var(--g);
+  outline-offset: 2px;
+}
+
+#dc .rqt-n,
+#dc .rqt-tab.on .rqt-n {
+  display: inline-flex;
+  min-width: 30px;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 9px;
+  border: 1px solid color-mix(in srgb, var(--g) 13%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--g) 7%, var(--w));
+  color: var(--g-d);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+#dc #rqt-p .panel.empty {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 28px 20px;
+  border: 1px dashed color-mix(in srgb, var(--g) 24%, var(--line));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--g) 3%, var(--w));
+  box-shadow: none;
+  color: var(--mut);
+  line-height: 1.8;
+  text-align: center;
+}
+
+#dc #rqt-p .panel.empty::before {
+  content: "";
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--g) 14%, var(--line));
+  border-radius: 16px;
+  background-color: color-mix(in srgb, var(--g) 8%, var(--w));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2305563D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2'/%3E%3Crect x='9' y='3' width='6' height='4' rx='1'/%3E%3Cpath d='M9 12h6M9 16h6'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 25px 25px;
+}
+
+html[data-theme="dark"] #dc #rqt-p .panel.empty::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366BF98' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2'/%3E%3Crect x='9' y='3' width='6' height='4' rx='1'/%3E%3Cpath d='M9 12h6M9 16h6'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 760px) {
+  #dc .rqt-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #dc .rqt-tab:last-child {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 440px) {
+  #dc .rqt-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  #dc .rqt-tab {
+    min-height: 72px;
+    padding: 9px 7px;
+    font-size: 12.5px;
+  }
+
+  #dc .rqt-tab:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 4px);
+    justify-self: center;
+  }
+
+  #dc #rqt-p .panel.empty {
+    min-height: 200px;
+    padding: 24px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #dc .rqt-tab {
+    transition: none;
+  }
+
+  #dc .rqt-tab:active {
+    transform: none;
+  }
+}
