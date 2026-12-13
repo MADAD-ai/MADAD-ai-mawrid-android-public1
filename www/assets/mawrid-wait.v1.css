@@ -1,0 +1,52 @@
+/* [MAWRID-WAIT] كرت "جاري البحث عن مورد" */
+.mw-wait{--mw:var(--g,#05563D);--mw-l:var(--g-l,#E8F3EE)}
+.mw-wait .mw-pill{display:inline-flex;align-items:center;gap:6px;color:var(--mw);background:var(--mw-l)}
+.mw-live{width:7px;height:7px;border-radius:50%;background:var(--mw);animation:mw-blink 1.4s ease-in-out infinite}
+.mw-body{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 16px 14px;gap:6px}
+.mw-radar{position:relative;width:96px;height:96px;margin-bottom:8px;display:grid;place-items:center}
+.mw-ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--mw);opacity:0;animation:mw-pulse 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+.mw-ring:nth-child(2){animation-delay:.8s}
+.mw-ring:nth-child(3){animation-delay:1.6s}
+.mw-core{position:relative;width:54px;height:54px;border-radius:50%;background:var(--mw);display:grid;place-items:center;box-shadow:0 6px 18px color-mix(in srgb,var(--mw) 35%,transparent)}
+.mw-core svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;animation:mw-look 3s ease-in-out infinite}
+.mw-title{margin:0;font-size:17px;font-weight:700;color:var(--ink)}
+.mw-dots i{font-style:normal;display:inline-block;animation:mw-dot 1.2s infinite}
+.mw-dots i:nth-child(2){animation-delay:.2s}
+.mw-dots i:nth-child(3){animation-delay:.4s}
+.mw-sub{margin:0;font-size:13.5px;color:var(--mut)}
+.mw-sum{margin:6px 0 0;padding:4px 12px;border-radius:999px;background:var(--mw-l);color:var(--ink);font-size:12.5px;font-weight:600}
+.mw-steps{list-style:none;display:flex;gap:0;margin:14px 0 4px;padding:0;width:100%;max-width:340px}
+.mw-steps li{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--mut)}
+.mw-steps li::before{content:"";position:absolute;top:6px;inset-inline-start:50%;width:100%;height:2px;background:var(--line)}
+.mw-steps li:last-child::before{display:none}
+.mw-steps li.done::before{background:var(--mw)}
+.mw-steps li i{position:relative;z-index:1;width:14px;height:14px;border-radius:50%;background:var(--w,#fff);border:2px solid var(--line)}
+.mw-steps li.done i{background:var(--mw);border-color:var(--mw)}
+.mw-steps li.now i{border-color:var(--mw);animation:mw-step 1.6s ease-in-out infinite}
+.mw-steps li.done span,.mw-steps li.now span{color:var(--ink);font-weight:600}
+.mw-due{margin:6px 0 0;font-size:12px;color:var(--mut)}
+.mw-late{color:#B54747}
+.mw-more{border-top:1px solid var(--line)}
+.mw-more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 12px;font-size:13px;font-weight:600;color:var(--mw)}
+.mw-more>summary::-webkit-details-marker{display:none}
+.mw-more>summary::after{content:"";width:7px;height:7px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-3px;transition:transform .2s}
+.mw-more[open]>summary::after{transform:rotate(-135deg);margin-top:3px}
+.mw-det{display:grid;gap:10px;padding:2px 14px 14px;animation:mw-in .25s ease}
+.mw-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+.mw-row>span{color:var(--mut)}
+.mw-row.mw-col{flex-direction:column;align-items:stretch}
+.mw-row .so-its{margin:4px 0 0}
+.mw-acts{display:flex;flex-wrap:wrap;gap:8px}
+.mw-acts .btn{flex:1 1 auto}
+@keyframes mw-pulse{0%{transform:scale(.55);opacity:.7}100%{transform:scale(1.15);opacity:0}}
+@keyframes mw-look{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,-2px)}50%{transform:translate(3px,-1px)}75%{transform:translate(1px,2px)}}
+@keyframes mw-dot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+@keyframes mw-blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes mw-step{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--mw) 45%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+@keyframes mw-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mw-wait *,.mw-wait *::before{animation:none!important}.mw-ring:nth-child(1){opacity:.25;transform:scale(.9)}}
+
+/* صفحة تفاصيل الطلب */
+.mw-od-wait{margin:0 0 12px;padding:0;overflow:hidden}
+.mw-od-wait .mw-body{padding:24px 16px 18px}
+.mw-tot-note{margin-top:6px}
