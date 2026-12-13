@@ -1,0 +1,14 @@
+/* MAWRID payment matching v1 */
+.mw-pc{background:var(--w,#fff);border:1.5px dashed #0B6B4C;border-radius:20px;padding:16px;margin:0 0 12px}
+.mw-pc-top{display:flex;align-items:center;justify-content:space-between}
+.mw-pc-lbl{font-size:13px;font-weight:800;color:var(--ink,#13201B)}
+.mw-pc-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.mw-pc-code{flex:1;font:800 24px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:3px;color:#05563D;background:#EEF7F2;border-radius:12px;padding:10px 12px;text-align:center;user-select:all;-webkit-user-select:all}
+.mw-pc-copy{flex:none;min-width:72px;height:44px;border:0;border-radius:12px;background:#05563D;color:#fff;font:700 14px/1 inherit;cursor:pointer;transition:background .2s,transform .1s}
+.mw-pc-copy:active{transform:scale(.96)}
+.mw-pc-copy.ok{background:#1E8A5A}
+.mw-pc-tip{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--mut,#5B6B64)}
+.mw-pk{margin:8px 0 4px}
+.mw-pk-code{margin:0 0 4px;font-size:13px;color:var(--ink,#13201B)}
+.mw-pk-code b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:1.5px;background:#EEF7F2;color:#05563D;border-radius:8px;padding:2px 8px}
+.mw-pk-warn{margin:4px 0 0;padding:8px 10px;border-radius:10px;background:#FDECEC;color:#A21D1D;font-size:12.5px;font-weight:700;line-height:1.6}
