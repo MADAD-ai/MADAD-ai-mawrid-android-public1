@@ -1,0 +1,22 @@
+/* [MAWRID-NAV] زر القائمة + تحويل ورقة "المزيد" إلى قائمة جانبية */
+.mw-menu{display:none}
+@media(max-width:820px){
+  header .hrow .mw-menu{display:inline-flex;align-items:center;justify-content:center;margin-inline-end:2px}
+  header .hrow .mw-menu .sv{width:24px;height:24px}
+}
+html body .mb-back.open.mw-drawer{bottom:0;z-index:40}
+html body .mb-sheet.open.mw-drawer{
+  top:0;bottom:0;inset-inline-start:0;inset-inline-end:auto;
+  width:min(84vw,340px);max-height:none;height:100%;height:100dvh;
+  border-radius:0;border-top:0;border-inline-end:1px solid var(--line);
+  border-start-end-radius:18px;border-end-end-radius:18px;
+  box-shadow:0 0 34px rgba(0,0,0,.22);z-index:41;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  animation:mwdr .28s cubic-bezier(.2,.8,.2,1)
+}
+html[dir=ltr] body .mb-sheet.open.mw-drawer{animation-name:mwdl}
+html body .mb-sheet.open.mw-drawer .mb-head{padding:16px 16px 8px;border-bottom:1px solid var(--line)}
+html body .mb-sheet.open.mw-drawer .mb-body{flex:1;padding-top:8px}
+@keyframes mwdr{from{transform:translateX(100%)}}
+@keyframes mwdl{from{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){html body .mb-sheet.open.mw-drawer{animation:none}}
