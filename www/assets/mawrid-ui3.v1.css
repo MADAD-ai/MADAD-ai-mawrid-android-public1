@@ -1,0 +1,113 @@
+/* [MAWRID-UI3] كرت المراحل، رمز الاستلام، كرت الطلب المقبول، الفاتورة، بنكك. للإزالة: احذف الملف وسطره في index.html */
+
+/* ---------- كرت مراحل الطلب في المحادثة ---------- */
+.bsc.mw-bsc{padding:12px 14px;gap:12px;align-items:flex-start}
+.bsc.mw-bsc .bsc-bd{display:flex;flex-direction:column;gap:6px;min-width:0}
+.bsc.mw-bsc .bsc-t{margin:0;font-size:15px;line-height:1.4}
+.bsc.mw-bsc .bsc-bt{margin:2px 0 0}
+.bsc.mw-bsc .bsc-bt .bsc-b{width:100%;min-height:44px;justify-content:center}
+.mw-bsc-more{border-top:1px dashed var(--line,#e5e7eb);margin-top:2px;padding-top:6px}
+.mw-bsc-more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600;color:var(--mut,#667085);min-height:32px}
+.mw-bsc-more>summary::-webkit-details-marker{display:none}
+.mw-bsc-more>summary svg,.mw-otpi-more>summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.mw-bsc-more[open]>summary svg,.mw-otpi-more[open]>summary svg{transform:rotate(180deg)}
+.mw-bsc-more p{margin:6px 0 0;font-size:13px;line-height:1.7}
+/* بانتظار المورد: كهرماني ومتقطع / قبل المورد: أخضر ممتلئ */
+.bsc.mw-bsc-wait{border-style:dashed}
+.bsc.mw-bsc-wait .bsc-ic{animation:mwPulse 1.8s ease-in-out infinite}
+.bsc.mw-bsc-acc{background:linear-gradient(135deg,var(--g-xl,#e8f5ef),var(--surf,#fff));border:1.5px solid var(--g,#0a7d57);border-style:solid}
+.bsc.mw-bsc-acc .bsc-ic{background:var(--g,#0a7d57);color:#fff}
+.bsc.mw-bsc-acc .bsc-ic svg{stroke:#fff}
+.bsc.mw-bsc-acc .bsc-t{color:var(--g-d,#05563D)}
+.mw-chip-acc{background:var(--g,#0a7d57)!important;color:#fff!important;align-self:flex-start}
+@keyframes mwPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.9);opacity:.7}}
+@media (prefers-reduced-motion:reduce){.bsc.mw-bsc-wait .bsc-ic{animation:none}}
+
+/* ---------- نافذة إصدار رمز الاستلام ---------- */
+.v2b.mw-otpi{max-height:min(86vh,640px);overflow:auto}
+.v2b.mw-otpi .mw-otpi-lead{margin:0 0 10px;font-size:13.5px;font-weight:600;color:var(--ink,#101828);line-height:1.6}
+.v2b.mw-otpi .mw-otpi-ack{background:var(--g-xl,#eef7f2);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6;margin:0 0 6px}
+.v2b.mw-otpi>.cta{margin:8px 0 6px}
+.v2b.mw-otpi>.cta .btn{flex:1}
+.mw-otpi-more{margin-top:8px;border-top:1px solid var(--line,#e5e7eb);padding-top:6px}
+.mw-otpi-more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:36px;font-size:13px;font-weight:600;color:var(--mut,#667085)}
+.mw-otpi-more>summary::-webkit-details-marker{display:none}
+.mw-otpi-more .note{margin:6px 0 0;font-size:12.5px}
+.mw-otpi-more p{font-size:12.5px}
+
+/* ---------- نافذة الرمز + زر النسخ ---------- */
+.v2b.mw-otps{max-height:min(88vh,660px);overflow:auto}
+.mw-code{display:flex;flex-direction:column;align-items:stretch;gap:10px;background:var(--g-xl,#eef7f2);border:1.5px solid var(--g,#0a7d57);border-radius:16px;padding:14px;margin:4px 0 10px}
+.mw-code .v2-otp{margin:0;text-align:center;font-size:34px;letter-spacing:8px;font-weight:800;color:var(--g-d,#05563D);user-select:all;-webkit-user-select:all}
+.mw-copy{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;width:100%;font-weight:700}
+.mw-copy svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mw-copy.done{background:var(--g-d,#05563D)}
+.v2b.mw-otps .mw-code-row{margin:2px 0}
+.v2b.mw-otps .mw-code-note{font-size:12.5px;margin-top:8px}
+
+/* ---------- قائمة طلباتي: الطلب المقبول من المورد ---------- */
+.panel.so.bx.mw-acc{--mw:var(--g,#05563D);--mw-l:var(--g-l,#E8F3EE);border:1.5px solid var(--g,#0a7d57);box-shadow:0 6px 18px rgba(5,86,61,.10)}
+.mw-acc-rb{display:flex;gap:10px;align-items:center;margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,var(--g,#0a7d57),var(--g-d,#05563D));color:#fff}
+.mw-acc-rb b{display:block;font-size:14px}
+.mw-acc-rb small{display:block;font-size:12px;opacity:.9;line-height:1.5}
+.mw-acc-ic{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.mw-acc-ic svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mw-acc-steps{margin:8px 0 2px}
+
+/* ---------- الفاتورة ---------- */
+.p4-v.mwi{display:flex;flex-direction:column;gap:12px}
+.mwi-hd{display:flex;align-items:center;gap:12px}
+.mwi-logo{width:52px;height:auto;flex:none}
+.mwi-ttl{flex:1;display:flex;flex-direction:column}
+.mwi-ttl b{font-size:19px;line-height:1.2}
+.mwi-ttl span{font-size:12.5px;color:var(--mut,#667085)}
+.mwi-st{flex:none}
+.mwi-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:0;padding:12px;border-radius:12px;background:var(--g-xl,#f3f8f5)}
+.mwi-meta div{min-width:0}
+.mwi-meta .mwi-w{grid-column:1/-1}
+.mwi-meta dt{font-size:11.5px;color:var(--mut,#667085);margin:0}
+.mwi-meta dd{margin:2px 0 0;font-size:13.5px;font-weight:600;word-break:break-word}
+.mwi-h{margin:0;font-size:13px;color:var(--mut,#667085)}
+.mwi-its{list-style:none;margin:0;padding:0;border:1px solid var(--line,#e5e7eb);border-radius:12px;overflow:hidden}
+.mwi-it{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line,#e5e7eb)}
+.mwi-it:first-child{border-top:0}
+.mwi-in{flex:1;min-width:0;display:flex;flex-direction:column}
+.mwi-in b{font-size:14px;font-weight:600;word-break:break-word}
+.mwi-in small{font-size:12px;color:var(--mut,#667085);direction:ltr;text-align:end;unicode-bidi:plaintext}
+.mwi-iv{flex:none;font-size:14px}
+.mwi-empty{color:var(--mut,#667085);font-size:13px}
+.mwi-tot{display:flex;flex-direction:column;gap:6px}
+.mwi-tot>div{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px}
+.mwi-tot small{font-size:11px;color:var(--mut,#667085);font-weight:500}
+.mwi-grand{margin-top:4px;padding:12px;border-radius:12px;background:var(--g-d,#05563D);color:#fff}
+.mwi-grand span{font-weight:600}
+.mwi-grand b{font-size:18px}
+.mwi-grand small{color:rgba(255,255,255,.8)!important}
+.mwi-act{margin:0}
+.mwi-fine{margin:0}
+.mwi-foot{margin:0;font-size:11.5px;color:var(--mut,#667085);text-align:center}
+.mw-pb{display:inline-flex;align-items:center;gap:8px}
+.mw-pb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+@media print{
+  body.p4p #p4_ov .mwi-meta{background:#fff!important;border:1px solid #ccc}
+  body.p4p #p4_ov .mwi-grand{background:#fff!important;color:#000!important;border:2px solid #000}
+  body.p4p #p4_ov .mwi-grand small,body.p4p #p4_ov .mwi-tot small{color:#333!important}
+  body.p4p #p4_ov .mwi-its,body.p4p #p4_ov .mwi-it{border-color:#bbb!important}
+}
+
+/* ---------- بنكك ---------- */
+.mw-ref-hint{margin:4px 0 0;font-size:12px;color:var(--mut,#667085)}
+.mw-ref-hint:empty{display:none}
+#v2p_r.mw-bad{border-color:#D92D20!important;box-shadow:0 0 0 3px rgba(217,45,32,.12)}
+.mw-bk{margin-top:8px}
+.mw-bk[hidden]{display:none}
+.mw-bk-b{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px dashed var(--g,#0a7d57);background:var(--g-xl,#eef7f2);color:var(--g-d,#05563D);font-weight:700;font-size:13px;cursor:pointer}
+.mw-bk-b svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mw-bk-p{margin-top:8px;padding:12px;border-radius:12px;background:var(--surf,#fff);border:1px solid var(--line,#e5e7eb)}
+.mw-bk-p[hidden]{display:none}
+.mw-bk-p textarea{width:100%;min-height:76px;resize:vertical}
+.mw-bk-row{display:flex;gap:8px;margin-top:8px}
+.mw-bk-row .btn{flex:1}
+.mw-bk-out{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink,#101828)}
+.mw-bk-out:empty{display:none}
+.mw-bk-fine{margin:6px 0 0;font-size:11.5px;color:var(--mut,#667085)}
