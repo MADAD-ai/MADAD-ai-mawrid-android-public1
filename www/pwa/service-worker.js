@@ -1,7 +1,7 @@
 /* MAWRID service worker — static PWA shell (v3: adapted to the real single-page app).
  * Safe by design: same-origin GET only; never caches APIs, auth, Supabase or other origins.
  * To ship an update: bump VERSION. Old caches are deleted on activate. */
-const VERSION = 'v4';
+const VERSION = 'v5';
 const PREFIX = 'mawrid-';
 const STATIC_CACHE = `${PREFIX}static-${VERSION}`;
 const PAGES_CACHE = `${PREFIX}pages-${VERSION}`;
