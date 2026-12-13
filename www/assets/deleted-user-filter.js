@@ -14,6 +14,9 @@
   "use strict";
 
   const RPC_NAME = "mawrid_deleted_user_ids";
+  // Aggregate-only RPCs of the caller: no identities inside. Their "buyer"/"supplier" keys are
+  // balance groups, not person records, so the sanitizer must not strip them.
+  const AGGREGATE_RPCS = new Set(["mawrid_finance_summary_v1"]);
   const BATCH_SIZE = 100;
   const ACTIVE_TTL = 10_000;
   const DELETED_TTL = 30 * 60_000;
@@ -399,7 +402,7 @@
       client.rpc = function (fn) {
         const args = Array.prototype.slice.call(arguments, 1);
         const builder = rawRpc.apply(client, arguments);
-        if (String(fn) === RPC_NAME) return builder;
+        if (String(fn) === RPC_NAME || AGGREGATE_RPCS.has(String(fn))) return builder;
         return wrapBuilder(builder, { fn: String(fn || "") }, client);
       };
       return true;
