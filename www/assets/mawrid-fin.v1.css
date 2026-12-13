@@ -1,0 +1,27 @@
+/* [MAWRID-FIN] النشاط المالي: صفوف مضغوطة ومجمّعة باليوم. للإزالة: احذف الملف وسطره في index.html */
+#mwf .mwf-li.mw-fli,#mwf-hs .mwf-li.mw-fli{margin:0;padding:0}
+#mwf .mwf-r.mw-fr,#mwf-hs .mwf-r.mw-fr{display:grid!important;grid-template-columns:38px minmax(0,1fr) auto;column-gap:10px;align-items:center;padding:10px 0;flex-wrap:nowrap}
+#mwf .mw-fr .mwf-ri,#mwf-hs .mw-fr .mwf-ri{width:38px;height:38px;border-radius:12px;border:0}
+#mwf .mw-fr .mwf-rb,#mwf-hs .mw-fr .mwf-rb{min-width:0}
+#mwf .mw-fr .mwf-rt,#mwf-hs .mw-fr .mwf-rt{font-size:13.5px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mwf .mw-fr .mw-fmeta,#mwf-hs .mw-fr .mw-fmeta{display:flex;align-items:center;gap:6px;margin-top:2px;font-size:12px;line-height:1.4;white-space:nowrap;overflow:hidden}
+.mw-fmeta .mw-fref{direction:ltr;unicode-bidi:isolate;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.mw-fmeta time{flex:none;font-variant-numeric:tabular-nums}
+.mw-fdot{opacity:.6}
+#mwf .mw-fr .mw-fra,#mwf-hs .mw-fr .mw-fra{max-width:none!important;margin:0!important;text-align:end!important;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+#mwf .mw-fr .mw-fra b,#mwf-hs .mw-fr .mw-fra b{white-space:nowrap;font-size:14px;word-break:normal}
+#mwf .mw-fr .mw-fst,#mwf-hs .mw-fr .mw-fst{margin:0;font-size:11px;padding:1px 8px;white-space:nowrap}
+/* لون الأيقونة حسب النوع */
+.mw-fr[data-mk=payok] .mwf-ri{background:var(--g-l,#E8F3EE)!important;color:var(--g-d,#05563D)!important}
+.mw-fr[data-mk=proof] .mwf-ri,.mw-fr[data-mk=start] .mwf-ri,.mw-fr[data-mk=hold] .mwf-ri{background:var(--warn-bg,#FEF3E2)!important;color:var(--warn,#B54708)!important}
+.mw-fr[data-mk=payno] .mwf-ri{background:rgba(180,35,24,.10)!important;color:#B42318!important}
+.mw-fr[data-mk=set] .mwf-ri{background:rgba(46,104,196,.10)!important;color:#2E68C4!important}
+.mw-fr[data-mk=setok] .mwf-ri{background:var(--g,#0a7d57)!important;color:#fff!important}
+.mw-fr[data-mk=out] .mwf-ri{background:rgba(110,70,190,.10)!important;color:#6E46BE!important}
+html[data-theme=dark] .mw-fr[data-mk=set] .mwf-ri{color:#8AB4F8!important}
+html[data-theme=dark] .mw-fr[data-mk=out] .mwf-ri{color:#C4A8FF!important}
+/* عنوان اليوم */
+.mw-fday{list-style:none;margin:10px 0 2px;padding:4px 0;font-size:12px;font-weight:700;color:var(--mut,#667085);border-top:0}
+.mw-fli>.mw-fday:first-child{margin-top:0}
+#mwf .mw-fday+.mwf-r,#mwf-hs .mw-fday+.mwf-r{border-top:0}
+@media(max-width:380px){#mwf .mwf-r.mw-fr,#mwf-hs .mwf-r.mw-fr{grid-template-columns:34px minmax(0,1fr) auto;column-gap:8px}#mwf .mw-fr .mwf-ri,#mwf-hs .mw-fr .mwf-ri{width:34px;height:34px}}
