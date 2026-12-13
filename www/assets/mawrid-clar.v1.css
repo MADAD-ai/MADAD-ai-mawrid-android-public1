@@ -1,0 +1,5 @@
+/* MAWRID clarity fixes v1 */
+.wlt-buyer .mw-wc-ord .wc-chip{display:none}
+.wlt-buyer .mw-wc-ord .wc-hv{font-size:clamp(24px,6.8vw,30px)}
+.mw-wc-note{margin:6px 0 0;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.85);font-weight:500}
+.stb.mw-stb-st{position:sticky;top:var(--mw-hdr-h,0px);z-index:9;background:var(--bg,#FAFBFA);padding-top:8px;margin-top:-8px;box-shadow:0 6px 10px -10px rgba(0,0,0,.35)}
