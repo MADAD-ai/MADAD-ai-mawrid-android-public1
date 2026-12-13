@@ -1,0 +1,33 @@
+/* [MAWRID-ACCT] صفحة "حسابي" داخل القائمة الجانبية + ترتيب صفحات الحساب */
+.mb-row.mw-acct-row{position:relative}
+.mb-row.mw-acct-row .mb-t::after{content:"";display:inline-block}
+.mb-row.mw-acct-row::after{content:"";flex:0 0 18px;width:18px;height:18px;background:currentColor;opacity:.45;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6 6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6 6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+html[dir=ltr] .mb-row.mw-acct-row::after,html[dir=ltr] .mw-back svg{transform:scaleX(-1)}
+.mb-row.mw-acct-row .mb-ic{background:linear-gradient(145deg,var(--g),var(--g-d));color:#fff}
+.mb-user.mw-user-go{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mb-user.mw-user-go:active{transform:scale(.99)}
+
+.mw-acct-h{gap:10px}
+.mw-acct-h .mw-acct-tt{flex:1;min-width:0}
+.mw-acct-h h2{margin:0;font-size:19px}
+.mw-back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mb-sheet.mw-acct .mb-body{animation:mwAccIn .22s ease both}
+@keyframes mwAccIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+html[dir=ltr] .mb-sheet.mw-acct .mb-body{animation-name:mwAccInL}
+@keyframes mwAccInL{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.mw-acct-card{display:flex;align-items:center;gap:12px;margin-top:8px;padding:14px;border-radius:16px;
+  background:linear-gradient(135deg,var(--g) 0%,var(--g-d) 100%);color:#fff;box-shadow:0 6px 16px rgba(5,86,61,.18)}
+.mw-acct-av{flex:0 0 46px;width:46px;height:46px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+.mw-acct-av img{width:100%;height:100%;object-fit:cover}
+.mw-acct-av svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mw-acct-id{display:flex;flex-direction:column;min-width:0}
+.mw-acct-id b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mw-acct-id small{font-size:12.5px;opacity:.85}
+.mb-sec h3{font-size:12.5px;font-weight:700;color:var(--mut);margin:0 4px 6px;letter-spacing:0}
+
+/* صفحات الحساب: شريط أقسام أقصر، ومحور "حسابي" مقسوم لمجموعتين */
+.stb.mw-stb{justify-content:flex-start}
+.mw-hub .mw-hub-sec+.mw-hub-sec{margin-top:16px}
+.mw-hub .mw-hub-h{font-size:13px;font-weight:700;color:var(--mut);margin:0 4px 8px}
