@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mawrid_notification">#05563D</color>
+    <string name="mawrid_channel_name">إشعارات مَوْرِد</string>
+    <string name="mawrid_channel_desc">تحديثات الطلبات والعروض والرسائل</string>
+</resources>
